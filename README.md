@@ -47,6 +47,7 @@ Layout:
 ```text
 packages/<name>/     one published package: src/, test/, README, CHANGELOG
 docs/ecosystem/      audit, opportunity matrix, roadmap, worklog, next actions
+docs/site/           what websync.in needs to know to use the packages
 docs/adr/            architecture decisions
 scripts/             repository checks
 ```

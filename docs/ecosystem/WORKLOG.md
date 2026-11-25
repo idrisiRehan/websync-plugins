@@ -2,6 +2,26 @@
 
 Newest first. Decisions, milestones, discoveries and problems.
 
+## 2026-11-25: site handoff (R-29)
+
+- **Decision (owner):** the website has its own agent. This repository's agent no longer edits
+  the site repository; it writes what the site needs in `docs/site/` and the site agent picks
+  it up from there.
+- **Publication:** the owner reported publishing the packages. The registry check at 09:59 UTC
+  still returned 404 for the fourteen new names and listed only `websync-validators` 1.0.0, so
+  ROADMAP statuses stay READY_TO_RELEASE until the registry shows them.
+- **Site handoff docs:** `docs/site/README.md` (ownership and reading order), `PACKAGES.md`
+  (per package: site tools, exports used and unused, browser support, sourced tables),
+  `SWITCH-TO-NPM.md` (registry check, SHA-1 comparison, replacement, verification, rollback,
+  later updates), `OPPORTUNITIES.md` (duplicated site code, new tools, content, links back)
+  and `CHANGES.md` (the running feed for the site).
+- **Discoveries:** the site's twelve vendored tarballs are byte-identical to `npm pack` at
+  `cd00c32`. `inspectRedirects` and `checkStore` take a `fetch` option, so the site's PHP
+  backend can serve as their transport; `store-check` still imports `node:zlib`, the only
+  library entry that can't run in a browser. The site's Shopify to WooCommerce converter
+  parses CSV with its own code instead of `product-csv-lint`.
+- `npm run check`: 1,970 tests, pass.
+
 ## 2026-11-24 (late night): feed-page-check, ai-crawler-log, one shared fetcher (R-25 to R-27)
 
 - **feed-page-check 1.0.0.** Compares each feed item's price, sale price, currency and

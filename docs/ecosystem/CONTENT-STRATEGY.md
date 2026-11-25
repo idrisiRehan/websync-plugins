@@ -1,8 +1,8 @@
 # Content and distribution strategy
 
-> **Scope (24 November 2026):** the website is not changed in this initiative, so the site
-> page and guide items below are suggestions for later, not planned work. Package READMEs
-> are the documentation.
+> **Scope (25 November 2026):** the website has its own agent. Site pages and guides below are
+> suggestions handed to it through `docs/site/OPPORTUNITIES.md`, not work done from this
+> repository. Package READMEs are the documentation.
 
 Content exists to explain software that already works. Each item below is tied to a shipped
 package and must match its actual behaviour. Verify claims against the source and tests before
