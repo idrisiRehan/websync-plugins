@@ -17,6 +17,11 @@ agent picks it up from there.
    npm view <name> version --prefer-online
    ```
 
+   Rechecked 2026-12-05: still not published (fourteen names 404, `websync-validators` at
+   1.0.0); `npm run check` and `npm run check:pack` pass. Quickest route: `npm login`, then
+   `node scripts/publish-first-time.mjs` (publishes every missing version in the order below,
+   skips ones already on npm, stops at the first failure; `--dry-run` to preview).
+
    If a name is still missing, publish it from its folder. The order matters because of the
    dependencies (`product-csv-lint` needs validators 1.1.0, `schemaview` needs `metacheck`,
    and so on). First publish of a new name is manual (RELEASING.md step 5).
