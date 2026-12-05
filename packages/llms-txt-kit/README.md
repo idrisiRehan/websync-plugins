@@ -11,7 +11,7 @@ link notes, an HTML 404 page served as the file) mean a parser that follows the 
 than you wrote. This package checks for those, and builds canonical files from JSON.
 
 ```text
-$ npx llms-txt-kit lint examples/llms-with-problems.txt
+$ npx @rehani10/llms-txt-kit lint examples/llms-with-problems.txt
 examples/llms-with-problems.txt: "Example Store", 3 sections, 5 links
 WARN   summary-misplaced (line 5)
        This blockquote looks like the summary, but the summary must come directly after the H1. Here it is read as details.
@@ -38,7 +38,7 @@ single-page app's shell), sometimes with a `200` status, and `curl -s` passes it
 way. That makes the file useless, so it is an error:
 
 ```text
-$ curl -s https://example.com/llms.txt | npx llms-txt-kit lint -
+$ curl -s https://example.com/llms.txt | npx @rehani10/llms-txt-kit lint -
 stdin: no H1, 0 sections, 0 links
 ERROR  file-html (line 1)
        This is HTML, not markdown. A server often sends an HTML 404 page or app shell when /llms.txt is missing.
@@ -59,7 +59,7 @@ ERROR  file-html (line 1)
 ## Install
 
 ```sh
-npm install llms-txt-kit
+npm install @rehani10/llms-txt-kit
 ```
 
 ESM only. The library is plain ES2022; the CLI needs Node 22 or later.
@@ -78,11 +78,11 @@ llms-txt-kit build <spec.json | ->
 ```
 
 ```sh
-npx llms-txt-kit lint public/llms.txt --max-warnings 0
-npx llms-txt-kit lint https://example.com            # fetches https://example.com/llms.txt
-npx llms-txt-kit lint https://example.com/docs/llms.txt --json
-curl -s https://example.com/llms.txt | npx llms-txt-kit lint -
-npx llms-txt-kit build llms.json > public/llms.txt
+npx @rehani10/llms-txt-kit lint public/llms.txt --max-warnings 0
+npx @rehani10/llms-txt-kit lint https://example.com            # fetches https://example.com/llms.txt
+npx @rehani10/llms-txt-kit lint https://example.com/docs/llms.txt --json
+curl -s https://example.com/llms.txt | npx @rehani10/llms-txt-kit lint -
+npx @rehani10/llms-txt-kit build llms.json > public/llms.txt
 ```
 
 For a URL, redirects are followed, and relative links in the file are resolved against the final
@@ -95,7 +95,7 @@ stdout. `optional` and `line` may be left out. If the generated file still has l
 (a duplicate URL, say), they are printed to stderr, one per line, and the exit code stays 0.
 
 ```text
-$ npx llms-txt-kit build examples/llms-spec.json
+$ npx @rehani10/llms-txt-kit build examples/llms-spec.json
 # Example Store
 
 > Example Store sells refurbished cameras and lenses in India. Prices include GST, orders ship from Pune, and every item carries a 12-month warranty.
@@ -138,13 +138,13 @@ and the output is [examples/llms.txt](https://github.com/idrisiRehan/websync-plu
 
 ```yaml
 - name: Lint llms.txt
-  run: npx --yes llms-txt-kit@1 lint https://example.com --max-warnings 0
+  run: npx --yes @rehani10/llms-txt-kit@1 lint https://example.com --max-warnings 0
 ```
 
 ## Library
 
 ```ts
-import { lintLlmsTxt, buildLlmsTxt } from "llms-txt-kit";
+import { lintLlmsTxt, buildLlmsTxt } from "@rehani10/llms-txt-kit";
 
 const result = lintLlmsTxt(text, { url: "https://example.com/llms.txt" }); // url is optional
 
@@ -222,7 +222,7 @@ The CLI's `--json` output is the lint result with a `source` field added. For th
 ```
 
 ```text
-$ npx llms-txt-kit lint - --json < llms.txt
+$ npx @rehani10/llms-txt-kit lint - --json < llms.txt
 {
   "source": "stdin",
   "valid": true,

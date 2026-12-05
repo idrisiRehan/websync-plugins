@@ -1,5 +1,5 @@
 {
-  "name": "llms-txt-kit",
+  "name": "@rehani10/llms-txt-kit",
   "version": "1.0.0",
   "description": "Lint and generate llms.txt files against the llmstxt.org proposal, with line numbers. Parses to a document you can render back to canonical markdown. Zero dependencies, plus a CLI for files, stdin and URLs.",
   "type": "module",

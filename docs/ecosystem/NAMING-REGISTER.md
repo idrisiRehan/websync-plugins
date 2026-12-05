@@ -17,12 +17,12 @@ the chosen names is a known product or mark.
 | `websync-mcp` | npm | Available (404) | `npm view` | Built (1.0.0 ready). Brand-prefixed on purpose: it bundles several WebSync packages, so no single descriptive name fits. |
 | `metacheck` | npm | Available (404, rechecked 2026-11-24) | `npm view` | Built (1.0.0 ready). |
 | `schemaview` | npm | Available (404, rechecked 2026-11-24) | `npm view` | Built (1.0.0 ready). |
-| `llms-txt-kit` | npm | Available (404, rechecked 2026-11-24) | `npm view` | Built (1.0.0 ready). `llmstxt-kit` (8 downloads a week) exists; the names are easy to confuse, but npm's similarity check may still accept ours. Confirmed only at first publish. |
+| `llms-txt-kit` | npm | **Refused at publish 2026-12-05** (too similar to `llmstxt-kit`); published as `@rehani10/llms-txt-kit` | `npm view`, then npm publish | Built (1.0.0 ready). `llmstxt-kit` (8 downloads a week) exists; the names are easy to confuse, but npm's similarity check may still accept ours. Confirmed only at first publish. |
 | `redirect-inspector` | npm | Available (404, rechecked 2026-11-24) | `npm view` | Built (1.0.0 ready). |
 | `robots-txt-lint` | npm | Available (404, checked 2026-11-24) | registry | Built (1.0.0 ready). `robotstxt-lint`, `robots-lint` and `robots-txt-linter` are also free. |
 | `product-feed-lint` | npm | Available (404, checked 2026-11-24) | registry | Built (1.0.0 ready). `merchant-feed-lint` and `feed-lint` are also free. |
 | `product-feed-build` | npm | Available (404, checked 2026-11-24) | registry | Built (1.0.0 ready). `csv-to-feed` and `store-feed` are also free. |
-| `store-check` | npm | Available (404, checked 2026-11-24) | registry | Built (1.0.0 ready). Descriptive rather than `websync-check` (also free), like the other packages. |
+| `store-check` | npm | **Refused at publish 2026-12-05** (too similar to `storecheck`); published as `@rehani10/store-check` | registry, then npm publish | Built (1.0.0 ready). Descriptive rather than `websync-check` (also free), like the other packages. |
 | `feed-page-check` | npm | Available (404, checked 2026-11-24) | registry | Built (1.0.0 ready). `feed-page-diff` is also free. |
 | `ai-crawler-log` | npm | Available (404, checked 2026-11-24) | registry | Built (1.0.0 ready). `ai-bot-log` is also free. |
 | `websync-plugins` | GitHub repo | **Confirmed by owner** (2026-11-24) | not checked (no GitHub access) | Matches this folder. |

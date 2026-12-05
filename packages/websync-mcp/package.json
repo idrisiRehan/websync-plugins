@@ -75,7 +75,7 @@
     "product-csv-lint": "^1.0.0",
     "metacheck": "^1.0.0",
     "schemaview": "^1.0.0",
-    "llms-txt-kit": "^1.0.0",
+    "@rehani10/llms-txt-kit": "^1.0.0",
     "robots-txt-lint": "^1.0.0",
     "product-feed-lint": "^1.0.0"
   },

@@ -2,7 +2,7 @@
 // fetched, read from disk or written, so there is no SSRF, path or network surface. Each
 // handler is a thin adapter over a published WebSync package.
 
-import { lintLlmsTxt } from "llms-txt-kit";
+import { lintLlmsTxt } from "@rehani10/llms-txt-kit";
 import { lintMetadata } from "metacheck";
 import { lintProductFeed, type FeedFormat, type TargetName } from "product-feed-lint";
 import { aiCrawlerReport, isAllowed, lintRobotsTxt } from "robots-txt-lint";

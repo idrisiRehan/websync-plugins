@@ -22,6 +22,9 @@ agent picks it up from there.
    `node scripts/publish-first-time.mjs` (publishes every missing version in the order below,
    skips ones already on npm, stops at the first failure; `--dry-run` to preview).
 
+   2026-12-05: the first six (through `schemaview`) are published. npm refused the plain
+   names `llms-txt-kit` and `store-check` (too close to `llmstxt-kit` and `storecheck`), so
+   both are now scoped as `@rehani10/...`; their command names are unchanged.
    If a name is still missing, publish it from its folder. The order matters because of the
    dependencies (`product-csv-lint` needs validators 1.1.0, `schemaview` needs `metacheck`,
    and so on). First publish of a new name is manual (RELEASING.md step 5).
@@ -31,14 +34,14 @@ agent picks it up from there.
    - `product-csv-lint` 1.0.0: `cd packages/product-csv-lint && npm publish --access public`
    - `metacheck` 1.0.0: `cd packages/metacheck && npm publish --access public`
    - `schemaview` 1.0.0: `cd packages/schemaview && npm publish --access public`
-   - `llms-txt-kit` 1.0.0: `cd packages/llms-txt-kit && npm publish --access public`
    - `redirect-inspector` 1.0.0: `cd packages/redirect-inspector && npm publish --access public`
    - `robots-txt-lint` 1.0.0: `cd packages/robots-txt-lint && npm publish --access public`
    - `product-feed-lint` 1.0.0: `cd packages/product-feed-lint && npm publish --access public`
    - `product-feed-build` 1.0.0: `cd packages/product-feed-build && npm publish --access public`
-   - `store-check` 1.0.0: `cd packages/store-check && npm publish --access public`
    - `feed-page-check` 1.0.0: `cd packages/feed-page-check && npm publish --access public`
    - `ai-crawler-log` 1.0.0: `cd packages/ai-crawler-log && npm publish --access public`
+   - `@rehani10/llms-txt-kit` 1.0.0: `cd packages/llms-txt-kit && npm publish --access public`
+   - `@rehani10/store-check` 1.0.0: `cd packages/store-check && npm publish --access public`
    - `websync-mcp` 1.0.0 (last): `cd packages/websync-mcp && npm publish --access public`
 2. **After publishing, on npmjs.com:** link each package to the trusted publisher
    (`release.yml`), so later releases go by tag (RELEASING.md).

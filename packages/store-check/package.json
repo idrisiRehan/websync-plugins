@@ -1,5 +1,5 @@
 {
-  "name": "store-check",
+  "name": "@rehani10/store-check",
   "version": "1.0.0",
   "description": "One command to check what search engines and AI agents see on your store: robots.txt and AI crawler access, sitemap, llms.txt, page metadata, Product structured data, security headers and redirects.",
   "type": "module",
@@ -61,7 +61,7 @@
     "url": "https://github.com/idrisiRehan/websync-plugins/issues"
   },
   "dependencies": {
-    "llms-txt-kit": "^1.0.0",
+    "@rehani10/llms-txt-kit": "^1.0.0",
     "metacheck": "^1.0.0",
     "redirect-inspector": "^1.0.0",
     "robots-txt-lint": "^1.0.0",

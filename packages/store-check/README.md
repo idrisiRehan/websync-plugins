@@ -6,7 +6,7 @@ report: redirects and HTTPS, robots.txt and which crawlers may fetch your pages,
 llms.txt, home and product page metadata, Product structured data and security headers.
 
 ```sh
-npx store-check https://yourstore.com
+npx @rehani10/store-check https://yourstore.com
 ```
 
 A store's visibility breaks in places nobody looks at together: a robots.txt rule that blocks
@@ -37,10 +37,10 @@ run against any store.
 ## Install
 
 ```sh
-npm install store-check
+npm install @rehani10/store-check
 ```
 
-Or run it without installing: `npx store-check https://yourstore.com`. ESM only. Needs Node 22
+Or run it without installing: `npx @rehani10/store-check https://yourstore.com`. ESM only. Needs Node 22
 or later.
 
 ## CLI
@@ -57,9 +57,9 @@ store-check <url> [options]
 ```
 
 ```sh
-npx store-check yourstore.com                     # https:// is assumed
-npx store-check https://yourstore.com --product https://yourstore.com/products/best-seller
-npx store-check https://yourstore.com --json > store-report.json
+npx @rehani10/store-check yourstore.com                     # https:// is assumed
+npx @rehani10/store-check https://yourstore.com --product https://yourstore.com/products/best-seller
+npx @rehani10/store-check https://yourstore.com --json > store-report.json
 ```
 
 Only the URL's origin is used: `https://yourstore.com/collections/sale` checks
@@ -81,7 +81,7 @@ response at all exits 2, with a one-line message on stderr.
 
 ```yaml
 - name: Check what search engines see on the store
-  run: npx --yes store-check@1 https://staging.yourstore.com --product https://staging.yourstore.com/products/test-product
+  run: npx --yes @rehani10/store-check@1 https://staging.yourstore.com --product https://staging.yourstore.com/products/test-product
 ```
 
 ## Real stores
@@ -94,7 +94,7 @@ checked" rather than missing (schemaview now checks the group and each variant, 
 reports them); its `hreflang="en-EU"` uses a region code Google ignores:
 
 ```text
-$ npx store-check https://www.gymshark.com
+$ npx @rehani10/store-check https://www.gymshark.com
 store-check https://www.gymshark.com/, 2026-11-24 15:17 UTC
 
 PASS         Redirects and HTTPS
@@ -175,7 +175,7 @@ pages carry Product markup, but a template left `"price": "REPLACE_WITH_PRICE"` 
 home page sends none of the main security headers:
 
 ```text
-$ npx store-check https://helloyumi.com
+$ npx @rehani10/store-check https://helloyumi.com
 store-check https://helloyumi.com/, 2026-11-24 14:42 UTC
 
 PASS         Redirects and HTTPS
@@ -355,7 +355,7 @@ is not reported.
 ## Library
 
 ```ts
-import { checkStore, formatReport } from "store-check";
+import { checkStore, formatReport } from "@rehani10/store-check";
 
 const report = await checkStore("https://yourstore.com", { timeoutMs: 15000 });
 

@@ -21,11 +21,14 @@ const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const run = (args, cwd) => execFileSync(npm, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], shell: process.platform === "win32" }).trim();
 
 // Order matters: product-csv-lint needs websync-validators 1.1.0, schemaview needs metacheck,
-// store-check and websync-mcp need several of the others.
+// store-check and websync-mcp need several of the others. llms-txt-kit, store-check and
+// websync-mcp go last: npm refused the unscoped llms-txt-kit and store-check names on
+// 2026-12-05 (too close to llmstxt-kit and storecheck), so they publish as @rehani10/...
+// and everything that does not depend on them goes out first.
 const ORDER = [
   "security-header-audit", "sitemap-lint", "validators", "product-csv-lint", "metacheck",
-  "schemaview", "llms-txt-kit", "redirect-inspector", "robots-txt-lint", "product-feed-lint",
-  "product-feed-build", "store-check", "feed-page-check", "ai-crawler-log", "websync-mcp",
+  "schemaview", "redirect-inspector", "robots-txt-lint", "product-feed-lint", "product-feed-build",
+  "feed-page-check", "ai-crawler-log", "llms-txt-kit", "store-check", "websync-mcp",
 ];
 
 if (!dryRun) {

@@ -14,7 +14,7 @@ top-level `file:` entries, so a partial switch tends to fail at `npm install`.
 
 ```sh
 for n in websync-validators security-header-audit sitemap-lint product-csv-lint metacheck \
-  schemaview llms-txt-kit redirect-inspector robots-txt-lint product-feed-lint \
+  schemaview @rehani10/llms-txt-kit redirect-inspector robots-txt-lint product-feed-lint \
   product-feed-build ai-crawler-log; do
   printf '%s ' "$n"; npm view "$n" version --prefer-online 2>/dev/null || echo MISSING
 done
@@ -71,11 +71,15 @@ arrive as ordinary transitive dependencies, so remove them from `package.json`.
 
 ```sh
 npm install websync-validators@^1.1.0 security-header-audit@^1.0.0 sitemap-lint@^1.0.0 \
-  product-csv-lint@^1.0.0 schemaview@^1.0.0 llms-txt-kit@^1.0.0 robots-txt-lint@^1.0.0 \
+  product-csv-lint@^1.0.0 schemaview@^1.0.0 @rehani10/llms-txt-kit@^1.0.0 robots-txt-lint@^1.0.0 \
   product-feed-lint@^1.0.0 product-feed-build@^1.0.0 ai-crawler-log@^1.0.0
-npm uninstall metacheck redirect-inspector
+npm uninstall metacheck redirect-inspector llms-txt-kit
 git rm -r vendor/websync-packages
 ```
+
+llms-txt-kit is published as `@rehani10/llms-txt-kit` (npm refused the plain name on
+2026-12-05 as too close to `llmstxt-kit`), so the site's `from "llms-txt-kit"` imports change to
+`from "@rehani10/llms-txt-kit"` in the same commit.
 
 Caret ranges are enough: `package-lock.json` pins the exact version and integrity hash, and
 upgrades happen only when someone runs `npm install <name>@<version>` on purpose.

@@ -25,7 +25,7 @@ Each tool is a thin adapter over a published package:
 [`websync-validators`](https://www.npmjs.com/package/websync-validators), [`security-header-audit`](https://www.npmjs.com/package/security-header-audit),
 [`sitemap-lint`](https://www.npmjs.com/package/sitemap-lint), [`product-csv-lint`](https://www.npmjs.com/package/product-csv-lint),
 [`metacheck`](https://www.npmjs.com/package/metacheck), [`schemaview`](https://www.npmjs.com/package/schemaview),
-[`llms-txt-kit`](https://www.npmjs.com/package/llms-txt-kit), [`robots-txt-lint`](https://www.npmjs.com/package/robots-txt-lint) and
+[`@rehani10/llms-txt-kit`](https://www.npmjs.com/package/@rehani10/llms-txt-kit), [`robots-txt-lint`](https://www.npmjs.com/package/robots-txt-lint) and
 [`product-feed-lint`](https://www.npmjs.com/package/product-feed-lint). The server
 itself has no other dependencies.
 

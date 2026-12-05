@@ -6,7 +6,7 @@ import { gunzipSync } from "node:zlib";
 import { createFetcher, inspectRedirects, type FetchRecord as BaseRecord, type RedirectResult } from "redirect-inspector";
 import { aiCrawlerReport, isAllowed, lintRobotsTxt, type AiCrawlerAccess, type RobotsTxtResult } from "robots-txt-lint";
 import { lintSitemap, MAX_BYTES as SITEMAP_MAX_BYTES, type SitemapResult } from "sitemap-lint";
-import { lintLlmsTxt } from "llms-txt-kit";
+import { lintLlmsTxt } from "@rehani10/llms-txt-kit";
 import { lintMetadata } from "metacheck";
 import { validateStructuredData, type StructuredDataResult } from "schemaview";
 import { analyzeHeaders, normalizeHeaders } from "security-header-audit";

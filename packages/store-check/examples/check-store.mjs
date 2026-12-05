@@ -1,6 +1,6 @@
 // Checks a store with the library and prints one line per section, then fails (exit code 1)
 // when any section has errors. Run with: node examples/check-store.mjs https://yourstore.com
-import { checkStore } from "store-check";
+import { checkStore } from "@rehani10/store-check";
 
 const report = await checkStore(process.argv[2] ?? "https://example.com", { timeoutMs: 15_000 });
 
