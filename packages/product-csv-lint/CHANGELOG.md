@@ -15,6 +15,9 @@ All notable changes to `product-csv-lint` are recorded here. The format follows
   Google Shopping columns, and variant, extra-image and handle grouping checks.
 - WooCommerce: product types, sale versus regular price, duplicate SKU and ID, and parent and
   variation wiring by SKU or `id:123`.
+  SKUs are compared without regard to letter case, as WooCommerce does (its SKU lookups use
+  SQL `=` on a case-insensitive `_ci` column), so `ABC-1` and `abc-1` are reported as duplicates
+  and a Parent matches its SKU in any case (2026-12-07).
 - CSV checks shared by both: UTF-8, BOM, mojibake hint, semicolon delimiter, unexpected and
   unterminated quotes, ragged rows, blank and duplicate headers, and typed cell values,
   including barcode check digits through `websync-validators`.

@@ -177,17 +177,33 @@ export function makeSheet(headers: string[], records: CsvRecord[]): Sheet {
 }
 
 /** Reports every row that shares a non-empty value in `header` with another row. */
-export function reportDuplicates(sheet: Sheet, header: string | undefined, report: Report, rule: RuleId, label: string, consequence: string): void {
+/**
+ * Reports every row whose value in `header` repeats another row's. `fold`, when given, is how
+ * the platform compares values (WooCommerce compares SKUs without regard to letter case), and
+ * `foldNote` is said on a group whose values differ only in that way.
+ */
+export function reportDuplicates(
+  sheet: Sheet,
+  header: string | undefined,
+  report: Report,
+  rule: RuleId,
+  label: string,
+  consequence: string,
+  fold: (value: string) => string = (value) => value,
+  foldNote = "",
+): void {
   if (!header) return;
   const seen = new Map<string, CsvRecord[]>();
   for (const record of sheet.records) {
     const value = sheet.cell(record, header);
-    if (value !== "") append(seen, value, record);
+    if (value !== "") append(seen, fold(value), record);
   }
-  for (const [value, list] of seen) {
+  for (const list of seen.values()) {
     if (list.length < 2) continue;
+    const mixed = foldNote !== "" && new Set(list.map((record) => sheet.cell(record, header))).size > 1;
     for (const record of list) {
-      report(rule, "error", `Duplicate ${label} "${value}", also on row ${rowsOf(list, record)}. ${consequence}`, { row: record.row, column: header, value });
+      const value = sheet.cell(record, header);
+      report(rule, "error", `Duplicate ${label} "${value}", also on row ${rowsOf(list, record)}. ${consequence}${mixed ? " " + foldNote : ""}`, { row: record.row, column: header, value });
     }
   }
 }

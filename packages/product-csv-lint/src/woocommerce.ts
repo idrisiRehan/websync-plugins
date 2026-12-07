@@ -116,9 +116,18 @@ export function baseType(cell: string): string {
 }
 
 /** The row a variation's Parent points at: "id:123" by ID, otherwise by SKU, then by ID. */
+/**
+ * How WooCommerce compares two SKUs. Its lookups (`is_existing_sku()`, `get_product_id_by_sku()`,
+ * which the CSV importer uses) compare with SQL `=` against `wc_product_meta_lookup.sku`, a
+ * column with the table's default collation: `utf8mb4_unicode_520_ci` or `utf8mb4_unicode_ci`
+ * on a default WordPress install, both case-insensitive. So "ABC-1" and "abc-1" are one SKU.
+ */
+export const skuKey = (sku: string): string => sku.toLowerCase();
+
+/** Finds a variation's parent: `id:123` by ID, otherwise by SKU (compared as `skuKey`), then by ID. `bySku` is keyed by `skuKey`. */
 export function findParent(ref: string, bySku: ReadonlyMap<string, CsvRecord>, byId: ReadonlyMap<string, CsvRecord>): CsvRecord | undefined {
   const idRef = /^id:\s*(\d+)$/i.exec(ref);
-  return idRef ? byId.get(idRef[1]) : (bySku.get(ref) ?? byId.get(ref));
+  return idRef ? byId.get(idRef[1]) : (bySku.get(skuKey(ref)) ?? byId.get(ref));
 }
 
 function check(sheet: Sheet, report: Report): { productCount: number; variantCount: number } {
@@ -173,7 +182,7 @@ function check(sheet: Sheet, report: Report): { productCount: number; variantCou
     }
   }
 
-  reportDuplicates(sheet, col.sku, report, "sku-duplicate", "SKU", "WooCommerce rejects a second product with the same SKU.");
+  reportDuplicates(sheet, col.sku, report, "sku-duplicate", "SKU", "WooCommerce rejects a second product with the same SKU.", skuKey, "WooCommerce compares SKUs without regard to letter case, so these are the same SKU.");
   reportDuplicates(sheet, col.id, report, "id-duplicate", "ID", "WooCommerce rejects a second product with the same ID.");
 
   const bySku = new Map<string, CsvRecord>();
@@ -181,7 +190,7 @@ function check(sheet: Sheet, report: Report): { productCount: number; variantCou
   for (const record of sheet.records) {
     const sku = sheet.cell(record, col.sku);
     const id = sheet.cell(record, col.id);
-    if (sku !== "" && !bySku.has(sku)) bySku.set(sku, record);
+    if (sku !== "" && !bySku.has(skuKey(sku))) bySku.set(skuKey(sku), record);
     if (id !== "" && !byId.has(id)) byId.set(id, record);
   }
 

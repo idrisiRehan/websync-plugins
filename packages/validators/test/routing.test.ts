@@ -57,6 +57,17 @@ describe("validateRoutingNumber", () => {
     assert.equal(r.valid, false);
   });
 
+  // Decision 2026-12-07: 000000000 has the assigned prefix 00 (US Government) and a weighted
+  // total of 0, a multiple of 10. No official source found calls it invalid or reserved, so it
+  // passes the structural checks like any other; whether it is assigned is for the Federal
+  // Reserve's directory, which this check never claims to answer.
+  test("000000000 passes the structural checks (prefix 00, total 0)", () => {
+    const r = validateRoutingNumber("000000000");
+    assert.equal(r.valid, true);
+    assert.equal(r.prefixMeaning, "US Government");
+    assert.match(r.checks.find((c) => c.id === "checksum")!.detail, /is 0, a multiple of 10/);
+  });
+
   test("short input skips the later checks", () => {
     const r = validateRoutingNumber("12345");
     assert.equal(r.valid, false);

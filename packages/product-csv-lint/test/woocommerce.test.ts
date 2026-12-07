@@ -121,6 +121,25 @@ describe("products", () => {
     assert.equal(only(r, "sku-duplicate").length, 2);
     assert.equal(only(r, "id-duplicate").length, 2);
   });
+
+  // WooCommerce looks SKUs up with SQL "=" on a case-insensitive (_ci) column, so it treats
+  // "abc-1" as the SKU "ABC-1" already has.
+  test("SKUs that differ only in letter case are duplicates", () => {
+    const r = lint("Type,SKU,Name,Regular price\nsimple,ABC-1,Mug,5\nsimple,abc-1,Cup,5");
+    const found = only(r, "sku-duplicate");
+    assert.deepEqual(found.map((f) => [f.row, f.value]), [[2, "ABC-1"], [3, "abc-1"]]);
+    assert.match(found[0].message, /without regard to letter case/);
+  });
+
+  test("an exact duplicate does not get the letter-case note", () => {
+    const r = lint("Type,SKU,Name,Regular price\nsimple,A,Mug,5\nsimple,A,Cup,5");
+    assert.doesNotMatch(only(r, "sku-duplicate")[0].message, /letter case/);
+  });
+
+  test("a variation finds its parent whatever the letter case of the SKU", () => {
+    const csv = 'Type,SKU,Name,Parent,Regular price,Attribute 1 name,Attribute 1 value(s)\nvariable,TEE,Tee,,,Size,"S, M"\nvariation,TEE-S,,tee,20,Size,S';
+    assert.ok(!rules(lint(csv)).includes("parent-not-found"));
+  });
 });
 
 describe("variations", () => {

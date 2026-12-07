@@ -9,7 +9,7 @@ import { barcodeEntries, GS1_BARCODE_TYPES, makeSheet, type Sheet } from "./core
 import { detectDelimiter, parseCsv, type CsvRecord } from "./csv.ts";
 import type { Platform } from "./lint.ts";
 import { COL as SHOPIFY, findColumns, isVariantRow } from "./shopify.ts";
-import { COL as WOO, attributeSlots, baseType, findParent } from "./woocommerce.ts";
+import { COL as WOO, attributeSlots, baseType, findParent, skuKey } from "./woocommerce.ts";
 
 export interface ProductOption {
   name: string;
@@ -344,7 +344,7 @@ function readWooCommerce(sheet: Sheet): Read {
   for (const record of sheet.records) {
     const sku = get(record, "sku");
     const id = get(record, "id");
-    if (sku !== "" && !bySku.has(sku)) bySku.set(sku, record);
+    if (sku !== "" && !bySku.has(skuKey(sku))) bySku.set(skuKey(sku), record);
     if (id !== "" && !byId.has(id)) byId.set(id, record);
   }
 

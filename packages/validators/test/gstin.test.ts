@@ -96,6 +96,15 @@ describe("validateGstin", () => {
     assert.match(r.checks[0].detail, /Got 14 characters/);
   });
 
+  // Decision 2026-12-07: CGST Rule 10(1) gives two characters for the entity code and no
+  // character set, and NIC's e-invoice schema takes [0-9A-Z] there. Nothing official rules out
+  // 0, so character 13 stays [0-9A-Z]; refusing it would be an assumption.
+  test("character 13 (the entity character) may be 0", () => {
+    const r = validateGstin(withCheckDigit("27AAPFU0939F0Z")!);
+    assert.equal(r.valid, true);
+    assert.equal(r.entityCode, "0");
+  });
+
   test("14th character must be Z", () => {
     const fixed = withCheckDigit("27AAPFU0939F1Y")!;
     const r = validateGstin(fixed);
