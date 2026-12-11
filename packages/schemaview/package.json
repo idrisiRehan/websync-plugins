@@ -1,6 +1,6 @@
 {
   "name": "schemaview",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Validate JSON-LD structured data (schema.org) in HTML pages against the properties Google documents for each rich result, with line numbers. Offline, plus a CLI for files, URLs and CI.",
   "type": "module",
   "exports": {
@@ -51,7 +51,7 @@
   ],
   "author": "Rehan Idrisi (https://websync.in/about/)",
   "license": "MIT",
-  "homepage": "https://github.com/idrisiRehan/websync-plugins/tree/main/packages/schemaview#readme",
+  "homepage": "https://websync.in/tools/structured-data-validator/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/idrisiRehan/websync-plugins.git",

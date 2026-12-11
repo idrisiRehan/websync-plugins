@@ -30,6 +30,9 @@ Lint: no problems found.
 - **Offline and safe on any input.** The library never touches the network or the filesystem,
   never throws on a broken CSV, and runs in linear time (20,000 rows build and lint in seconds).
 
+The browser version is the free [Product Feed Builder](https://websync.in/tools/product-feed-builder/)
+on websync.in.
+
 ## Install
 
 ```sh

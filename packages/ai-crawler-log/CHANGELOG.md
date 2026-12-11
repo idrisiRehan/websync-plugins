@@ -6,7 +6,15 @@ All notable changes to `ai-crawler-log` are recorded here. The format follows
 
 ## [Unreleased]
 
-## [1.0.0] - Unreleased (ready, awaiting publish approval)
+## [1.0.1] - 2026-12-11
+
+### Changed
+
+- `homepage` in `package.json` now points to the AI Crawler Log Analyzer on websync.in, the browser
+  version of this package, now that the page is live; the README links to the AI Crawler Log Analyzer.
+  No code changes.
+
+## [1.0.0] - 2026-12-11
 
 ### Added
 

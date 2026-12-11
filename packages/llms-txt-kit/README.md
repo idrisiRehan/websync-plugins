@@ -56,6 +56,9 @@ ERROR  file-html (line 1)
 - **CLI for builds and CI.** It reads files, stdin and URLs. A bare origin such as
   `https://example.com` fetches `/llms.txt`.
 
+The browser versions are the free [llms.txt Validator](https://websync.in/tools/llms-txt-validator/) and
+[llms.txt Generator](https://websync.in/tools/llms-txt-generator/) on websync.in.
+
 ## Install
 
 ```sh

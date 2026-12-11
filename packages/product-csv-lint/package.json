@@ -1,6 +1,6 @@
 {
   "name": "product-csv-lint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check Shopify and WooCommerce product CSVs before import: quoting, encoding, headers (current and legacy Shopify names), prices, barcodes, variants and parents, with spreadsheet row numbers. Offline, plus a CLI.",
   "type": "module",
   "exports": {

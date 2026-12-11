@@ -1,6 +1,6 @@
 {
   "name": "product-feed-build",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn a Shopify or WooCommerce product export into a Google Merchant Center feed or an OpenAI product feed for ChatGPT shopping, checked with product-feed-lint before it is written. Plus a CLI.",
   "type": "module",
   "exports": {
@@ -49,7 +49,7 @@
   ],
   "author": "Rehan Idrisi (https://websync.in/about/)",
   "license": "MIT",
-  "homepage": "https://github.com/idrisiRehan/websync-plugins/tree/main/packages/product-feed-build#readme",
+  "homepage": "https://websync.in/tools/product-feed-builder/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/idrisiRehan/websync-plugins.git",

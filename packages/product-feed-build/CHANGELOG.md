@@ -6,7 +6,15 @@ All notable changes to `product-feed-build` are recorded here. The format follow
 
 ## [Unreleased]
 
-## [1.0.0] - Unreleased (ready, awaiting publish approval)
+## [1.0.1] - 2026-12-11
+
+### Changed
+
+- `homepage` in `package.json` now points to the Product Feed Builder on websync.in, the browser
+  version of this package, now that the page is live; the README links to the Product Feed Builder.
+  No code changes.
+
+## [1.0.0] - 2026-12-05
 
 ### Added
 

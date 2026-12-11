@@ -7,6 +7,20 @@ use. Each entry ends with **Site action**: what the site has to do, or "none".
 The packages agent appends here; the site agent reads the newest entries at the start of each
 session and records what it did in the site's own docs, not here.
 
+## 2026-12-11: 1.0.1 releases prepared (not yet published)
+
+- Six packages whose websync.in tools are now live get the tool page as their npm `homepage`
+  and a README link to it: `robots-txt-lint` (Robots.txt Tester), `schemaview` (Structured Data
+  Validator), `@rehani10/llms-txt-kit` (llms.txt Validator and Generator), `product-feed-lint`
+  (Product Feed Checker), `product-feed-build` (Product Feed Builder), `ai-crawler-log` (AI
+  Crawler Log Analyzer). The root README's "Web tool" column links them too. No code changes.
+- `product-csv-lint` 1.0.1: the WooCommerce SKU case fix of 2026-12-07 (commit `34d8e13`),
+  which the published 1.0.0 lacks. The site already runs it from its vendored tarball.
+- The site switched to the registry versions on 2026-12-11, except `product-csv-lint`.
+
+**Site action:** after the owner publishes, `npm install` the seven at `^1.0.1`, remove
+`vendor/websync-packages/`, run the site's checks. No tool output changes.
+
 ## 2026-11-25: handoff; publication reported
 
 - Fifteen packages are finished at the versions in [PACKAGES.md](PACKAGES.md). 1,970 tests

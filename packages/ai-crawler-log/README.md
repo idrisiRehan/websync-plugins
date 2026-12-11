@@ -90,6 +90,9 @@ requests were found.
   redirect-inspector from the same repository, which have no dependencies either. TypeScript
   types are included.
 
+The browser version is the free [AI Crawler Log Analyzer](https://websync.in/tools/ai-crawler-log-analyzer/)
+on websync.in.
+
 ## Install
 
 ```sh

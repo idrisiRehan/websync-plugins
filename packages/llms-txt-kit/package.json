@@ -1,6 +1,6 @@
 {
   "name": "@rehani10/llms-txt-kit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lint and generate llms.txt files against the llmstxt.org proposal, with line numbers. Parses to a document you can render back to canonical markdown. Zero dependencies, plus a CLI for files, stdin and URLs.",
   "type": "module",
   "exports": {
@@ -49,7 +49,7 @@
   ],
   "author": "Rehan Idrisi (https://websync.in/about/)",
   "license": "MIT",
-  "homepage": "https://github.com/idrisiRehan/websync-plugins/tree/main/packages/llms-txt-kit#readme",
+  "homepage": "https://websync.in/tools/llms-txt-validator/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/idrisiRehan/websync-plugins.git",

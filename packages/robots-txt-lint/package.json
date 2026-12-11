@@ -1,6 +1,6 @@
 {
   "name": "robots-txt-lint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lint robots.txt files against RFC 9309 and how Google reads them, test URLs against the rules, and see which AI crawlers are allowed. Zero dependencies, plus a CLI for files, stdin and URLs.",
   "type": "module",
   "exports": {
@@ -47,7 +47,7 @@
   ],
   "author": "Rehan Idrisi (https://websync.in/about/)",
   "license": "MIT",
-  "homepage": "https://github.com/idrisiRehan/websync-plugins/tree/main/packages/robots-txt-lint#readme",
+  "homepage": "https://websync.in/tools/robots-txt-tester/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/idrisiRehan/websync-plugins.git",

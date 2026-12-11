@@ -49,6 +49,9 @@ don't line up.
 - **Offline and safe on any input.** The library never touches the network. XML is read
   without DTD processing, so external entities can't be loaded. Linear time on large feeds.
 
+The browser version is the free [Product Feed Checker](https://websync.in/tools/product-feed-checker/)
+on websync.in.
+
 ## Install
 
 ```sh

@@ -1,6 +1,6 @@
 {
   "name": "product-feed-lint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lint product feeds before you upload them: Google Merchant Center (TSV, RSS and Atom XML) and OpenAI product feeds for ChatGPT shopping (JSONL, CSV, TSV). Required attributes, prices, availability, GTIN check digits and variants, with row and line numbers. Plus a CLI.",
   "type": "module",
   "exports": {
@@ -51,7 +51,7 @@
   ],
   "author": "Rehan Idrisi (https://websync.in/about/)",
   "license": "MIT",
-  "homepage": "https://github.com/idrisiRehan/websync-plugins/tree/main/packages/product-feed-lint#readme",
+  "homepage": "https://websync.in/tools/product-feed-checker/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/idrisiRehan/websync-plugins.git",

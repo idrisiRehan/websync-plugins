@@ -55,6 +55,9 @@ It is not Google's validator and can't promise a rich result: Google also weighs
 policy and quality. Use the [Rich Results Test](https://search.google.com/test/rich-results)
 for the final word.
 
+The browser version is the free [Structured Data Validator](https://websync.in/tools/structured-data-validator/)
+on websync.in.
+
 ## Install
 
 ```sh

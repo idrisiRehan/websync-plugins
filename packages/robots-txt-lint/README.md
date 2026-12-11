@@ -61,6 +61,9 @@ ERROR  sitemap-invalid (line 21)
   operators, each verified on the operator's own documentation.
 - **Zero dependencies.** The library is pure and offline; the CLI reads files, stdin and URLs.
 
+The browser version is the free [Robots.txt Tester](https://websync.in/tools/robots-txt-tester/)
+on websync.in.
+
 ## Install
 
 ```sh
