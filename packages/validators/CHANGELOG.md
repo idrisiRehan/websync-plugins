@@ -6,6 +6,13 @@ All notable changes to `websync-validators` are recorded here. The format follow
 
 ## [Unreleased]
 
+### Fixed
+
+- `validateIban` now checks each character against the country layout and requires digits
+  in the check-digit positions, as `analyzeIban` already did. Before, a value with a letter
+  where the layout needs a digit (for example `BG93BNBG96611A20345678`) was accepted when
+  it happened to pass MOD 97.
+
 ## [1.1.0] - Unreleased (ready, awaiting publish approval)
 
 ### Added

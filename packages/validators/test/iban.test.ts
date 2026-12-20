@@ -69,6 +69,41 @@ describe("validateIban - ISO 13616 / ISO 7064 MOD 97-10", () => {
   });
 });
 
+describe("validateIban - country layout", () => {
+  // Each of these passes MOD 97 and has the right length, so only the layout check catches it.
+  const WRONG_TYPE = [
+    ["BG93BNBG96611A20345678", /Character 14 is "A".*Bulgaria.*digit/],
+    ["GI22NW3K000000007099453", /Character 7 is "3".*Gibraltar.*letter/],
+    ["NL5630030A17164300", /Character 5 is "3".*Netherlands.*letter/],
+  ] as const;
+  for (const [iban, reason] of WRONG_TYPE) {
+    test(`rejects ${iban}, which passes the checksum but breaks the layout`, () => {
+      const r = validateIban(iban);
+      assert.equal(r.valid, false);
+      assert.match(r.reason ?? "", reason);
+      assert.equal(analyzeIban(iban).valid, false);
+    });
+  }
+
+  test("rejects a letter in the check digits even when MOD 97 passes", () => {
+    const r = validateIban("YE9O8EJE7171BRVZTZZ8VCXHGGFAEC");
+    assert.equal(r.valid, false);
+    assert.match(r.reason ?? "", /check digits/);
+  });
+
+  test("agrees with analyzeIban when one character of a valid IBAN is swapped for another type", () => {
+    for (const { code } of IBAN_COUNTRIES) {
+      const iban = generateIban(code);
+      for (let i = 2; i < iban.length; i++) {
+        for (const ch of ["7", "K"]) {
+          const mutated = iban.slice(0, i) + ch + iban.slice(i + 1);
+          assert.equal(validateIban(mutated).valid, analyzeIban(mutated).valid, mutated);
+        }
+      }
+    }
+  });
+});
+
 describe("IBAN_COUNTRIES length table", () => {
   // Total IBAN lengths per the SWIFT IBAN Registry.
   const EXPECTED_LENGTH: Record<string, number> = {

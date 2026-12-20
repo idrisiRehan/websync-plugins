@@ -191,7 +191,23 @@ export function validateIban(rawIban: string): IbanValidationResult {
     };
   }
 
-  const rearranged = iban.slice(4) + iban.slice(0, 4);
+  // MOD 97 turns letters into numbers, so a letter in a digit position (or in the check
+  // digits) can still pass it. The country layout has to be checked on its own.
+  if (!/^\d{2}$/.test(iban.slice(2, 4))) {
+    return { valid: false, reason: "Characters 3 and 4 must be digits: they are the check digits.", country };
+  }
+  const bban = iban.slice(4);
+  const types = expandFormat(country.bbanFormat);
+  const badIndex = types.findIndex((type, i) => !matchesType(bban[i], type));
+  if (badIndex !== -1) {
+    return {
+      valid: false,
+      reason: `Character ${badIndex + 5} is "${bban[badIndex]}", but the ${country.name} layout needs a ${TYPE_WORDS[types[badIndex]]} there.`,
+      country,
+    };
+  }
+
+  const rearranged = bban + iban.slice(0, 4);
   const numeric = rearranged.split("").map(letterToDigits).join("");
 
   if (mod97(numeric) !== 1) {
