@@ -6,6 +6,13 @@ All notable changes to `robots-txt-lint` are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `isAllowed()` keeps the `?` of an empty query, so `Disallow: /*?` now matches `/page?`.
+- Rules with a space, `"`, `<`, `>`, `\`, `^`, `` ` ``, `{`, `|`, `}` or `'` written as-is now match
+  the URL, where crawlers send these characters percent-encoded. `Disallow: /a b` matches `/a b`
+  and `/a%20b`, and `Disallow: /search?q='` matches `/search?q='x`.
+
 ## [1.0.1] - 2026-12-11
 
 ### Changed

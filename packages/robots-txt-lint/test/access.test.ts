@@ -202,6 +202,20 @@ describe("isAllowed input", () => {
     assert.equal(isAllowed(robots, "*", "//a b").path, "//a%20b");
   });
 
+  test("the ? of an empty query is kept", () => {
+    const robots = "User-agent: *\nAllow: /$\nDisallow: /*?\n";
+    check(robots, "*", { "/a?": false, "/?": false, "https://example.com/a?#x": false, "/a?b": false, "/a": true, "/a#?": true, "/": true });
+  });
+
+  test("characters a URL can't hold raw match their percent-encoded form", () => {
+    const robots = "User-agent: *\nDisallow: /a b\nDisallow: /c\\d\nDisallow: /e|f\nDisallow: /g%7Ch\nDisallow: /*\"\nDisallow: /search?q='\nDisallow: /it%27s\n";
+    check(robots, "*", {
+      "/a b": false, "/a%20b": false, "/c%5Cd": false, "/e|f": false, "/e%7Cf": false, "/g|h": false, "/x\"": false,
+      "/search?q='x": false, "/search?q=%27x": false, "/it's": false, "/it%27s": false,
+      "/ab": true, "/c/d": true, "/search?q=x": true,
+    });
+  });
+
   test("never throws on odd paths", () => {
     const robots = "User-agent: *\nDisallow: /%\nDisallow: /%zz\nDisallow: /a%\n";
     for (const path of ["/%", "/%zz", "/a%", "/%E3%83", `/${String.fromCharCode(0xd800)}`, "/a b", `/${"*".repeat(1000)}`]) {

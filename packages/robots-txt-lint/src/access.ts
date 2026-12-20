@@ -28,7 +28,8 @@ function groupsOf(robots: RobotsInput): readonly RobotsGroup[] {
 /**
  * The path and query crawlers match against, from an absolute URL or a path. A path is parsed as a
  * URL on a placeholder host, so both forms are percent-encoded the same way ("/a b" and
- * "https://example.com/a b" are both "/a%20b"), as a crawler would request them.
+ * "https://example.com/a b" are both "/a%20b"), as a crawler would request them. The "?" of an empty
+ * query is kept ("/a?" is not "/a"), so that "Disallow: /*?" matches it.
  */
 function requestPath(urlOrPath: string): string {
   let url: URL | null = null;
@@ -38,7 +39,9 @@ function requestPath(urlOrPath: string): string {
     // Reported below.
   }
   if (!url || !url.pathname.startsWith("/")) throw new TypeError(`urlOrPath must be an absolute URL or a path starting with "/", got "${urlOrPath}".`);
-  return url.pathname + url.search;
+  // URL.search is "" for both "/a" and "/a?"; the href, without its fragment, tells them apart.
+  const search = url.search || (url.href.split("#")[0].endsWith("?") ? "?" : "");
+  return url.pathname + search;
 }
 
 /**

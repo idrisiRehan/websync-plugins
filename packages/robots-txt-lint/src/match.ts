@@ -36,13 +36,18 @@ export function productToken(value: string): string {
 
 const UNRESERVED = /^[A-Za-z0-9._~-]$/;
 
+/** ASCII characters that may not appear raw in a URL, plus "'", which URL parsers encode in a query. */
+const ENCODED = "\"<>\\^`{|}'";
+
 const isHex = (c: number) => (c >= 48 && c <= 57) || (c >= 65 && c <= 70) || (c >= 97 && c <= 102);
 
 /**
  * Brings a URL path or a rule pattern to the form RFC 9309 s2.2.2 compares: characters outside
  * ASCII are percent-encoded as UTF-8, escapes of unreserved characters are decoded ("%62" is "b"),
  * and other escapes get uppercase hex. Both sides get the same treatment so that equal paths
- * compare equal however they were written. In a path, a literal "*" or "$" becomes "%2A" or "%24",
+ * compare equal however they were written. Characters a URL can't hold raw (space, controls and
+ * "<>\^`{|}) and "'" are percent-encoded too, since a crawler requests them encoded, so
+ * "Disallow: /a b" matches "/a%20b". In a path, a literal "*" or "$" becomes "%2A" or "%24",
  * so a rule can match them only in that encoded form (s2.2.3). In a pattern, "*" is a wildcard and
  * "$" ends the match only as the last character; elsewhere it is a literal "$".
  */
@@ -60,6 +65,8 @@ export function normalize(value: string, isPattern: boolean): string {
       if (point > 0xffff) i++;
       // A lone surrogate can't be encoded as UTF-8; decoders turn it into U+FFFD, so do the same.
       out += encodeURIComponent(String.fromCodePoint(point >= 0xd800 && point <= 0xdfff ? 0xfffd : point));
+    } else if (c <= 0x20 || c === 0x7f || ENCODED.includes(value[i])) {
+      out += `%${c.toString(16).toUpperCase().padStart(2, "0")}`;
     } else if (c === 0x2a && !isPattern) {
       out += "%2A";
     } else if (c === 0x24 && (!isPattern || i < value.length - 1)) {
