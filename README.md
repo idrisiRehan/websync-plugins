@@ -57,4 +57,4 @@ a vulnerability.
 
 ## License
 
-MIT. Each package carries its own `LICENSE`.
+MIT, see [LICENSE](LICENSE). Each package also carries its own copy.
