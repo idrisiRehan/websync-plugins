@@ -6,6 +6,13 @@ All notable changes to `ai-crawler-log` are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-29
+
+### Changed
+
+- First release published from GitHub Actions with npm trusted publishing and provenance.
+  No code changes.
+
 ## [1.0.1] - 2026-12-11
 
 ### Changed
